@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VORZIA DIGITAL | Recargá. Jugá. Disfrutá.</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --card: #111111;
+      --card-hover: #161616;
+      --border: #222222;
+      --orange: #FF6A00;
+      --orange-light: #FF8A24;
+      --text: #F5F5F5;
+      --muted: #A3A3A3;
+      --green: #25D366;
+      --danger: #EF4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    /* Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      display: none;
+    }
+    body.snow-on #snow-canvas { display: block; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      font-size: 16px;
+    }
+    .brand-logo img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-fallback {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-fallback span { color: var(--orange); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .currency-toggle {
+      display: flex;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .currency-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .currency-toggle button.active {
+      background: var(--orange);
+      color: #080808;
+    }
+    .btn-sm {
+      background: var(--orange);
+      color: #080808;
+      border: none;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-sm:hover { background: var(--orange-light); }
+    .btn-icon {
+      background: #141414;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 28px;
+      text-align: center;
+    }
+    .hero-card {
+      background: radial-gradient(circle at top, rgba(255,106,0,0.14), rgba(17,17,17,0.95) 60%);
+      border: 1px solid rgba(255,106,0,0.28);
+      border-radius: 18px;
+      padding: 34px 20px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 6vw, 48px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 22px;
+      font-size: 14px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #080808;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--orange-light); }
+
+    /* Trust Bar */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    @media (min-width: 640px) {
+      .trust-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .trust-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .trust-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255,106,0,0.12);
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .trust-card h3 { font-size: 14px; margin-bottom: 2px; }
+    .trust-card p { font-size: 12px; color: var(--muted); }
+
+    /* Section Header */
+    section { margin-bottom: 42px; }
+    .section-head { margin-bottom: 18px; }
+    .section-head h2 { font-size: 24px; font-weight: 900; margin-bottom: 4px; }
+    .section-head p { font-size: 13px; color: var(--muted); }
+
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .games-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    }
+    .game-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .game-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+    .game-banner {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      text-align: center;
+      padding: 10px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .gb-ff { background: linear-gradient(135deg, #2a1200, #ff6a00 180%); }
+    .gb-roblox { background: linear-gradient(135deg, #0d1b2a, #2563eb 180%); }
+    .gb-ml { background: linear-gradient(135deg, #1b0f2e, #9333ea 180%); }
+    .gb-pubg { background: linear-gradient(135deg, #1f1b0d, #eab308 180%); }
+    .gb-bs { background: linear-gradient(135deg, #240c0c, #ef4444 180%); }
+    .game-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .game-body h3 { font-size: 15px; font-weight: 800; }
+    .game-body p { font-size: 12px; color: var(--muted); }
+    .game-cta {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--orange);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .step-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--orange);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .step-card h3 { font-size: 15px; margin-bottom: 6px; }
+    .step-card p { font-size: 13px; color: var(--muted); }
+
+    /* Accordions */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      text-align: left;
+      padding: 15px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-btn span:last-child { color: var(--orange); font-size: 18px; }
+    .faq-content {
+      display: none;
+      padding: 0 16px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .faq-item.open .faq-content { display: block; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 16px 90px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .footer-links button, .footer-links a {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .footer-links button:hover, .footer-links a:hover { color: var(--orange); }
+
+    /* Floating WhatsApp + Soporte */
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wa-label {
+      background: #141414;
+      border: 1px solid rgba(255,106,0,0.45);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+    }
+    .wa-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 6px 18px rgba(37,211,102,0.35);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.82);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #0f0f0f;
+      border: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    @media (min-width: 640px) {
+      .modal { border-radius: 18px; }
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-header h3 { font-size: 18px; font-weight: 900; }
+    .close-btn {
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* Notice Box (Roblox) */
+    .notice-box {
+      background: rgba(255,106,0,0.08);
+      border: 1px solid rgba(255,106,0,0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #e5e5e5;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .notice-box strong { color: var(--orange-light); }
+
+    /* Filter Pills */
+    .pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: #181818;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #080808;
+    }
+
+    /* Packages Grid */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .pkg-card {
+      background: #161616;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .pkg-card.selected {
+      border-color: var(--orange);
+      background: rgba(255,106,0,0.12);
+    }
+    .pkg-card.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .pkg-name { font-size: 12px; font-weight: 700; }
+    .pkg-price { font-size: 13px; font-weight: 900; color: var(--orange); }
+    .pkg-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fca5a5;
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: #181818;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .field input:focus { outline: none; border-color: var(--orange); }
+    .coupon-row { display: flex; gap: 8px; }
+    .coupon-row input { flex: 1; text-transform: uppercase; }
+    .pay-box {
+      background: #141414;
+      border: 1px solid var(--orange);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+    .pay-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid #242424;
+      font-size: 13px;
+      gap: 8px;
+    }
+    .pay-row:last-child { border-bottom: none; }
+    .copy-btn {
+      background: #222;
+      color: var(--text);
+      border: 1px solid #333;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .total-line {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--orange);
+    }
+    .btn-wa-pay {
+      width: 100%;
+      background: var(--green);
+      color: #080808;
+      border: none;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .admin-tab {
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .admin-tab.active {
+      background: var(--orange);
+      color: #080808;
+      border-color: var(--orange);
+    }
+    .order-item {
+      background: #161616;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <header>
+    <div class="header-inner">
+      <a href="#inicio" class="brand-logo" aria-label="VORZIA DIGITAL">
+        <img src="logo-header.png" alt="VORZIA DIGITAL" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';">
+        <div id="logo-fallback" class="brand-fallback" style="display:none;">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 20L24 10L32 18L40 10L46 20H18Z" fill="#FF6A00"/>
+            <path d="M12 24L32 56L52 24H42L32 42L22 24H12Z" fill="#FF6A00"/>
+          </svg>
+          <div>VORZIA <span>DIGITAL</span></div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <div class="currency-toggle" role="group" aria-label="Moneda">
+          <button id="cur-ars" class="active" onclick="setCurrency('ARS')">ARS</button>
+          <button id="cur-usd" onclick="setCurrency('USD')">USD</button>
+        </div>
+        <button class="btn-icon" title="Efecto de nieve" onclick="toggleSnow()">❄</button>
+        <a href="#juegos" class="btn-sm">Ver juegos</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="inicio">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">TU TIENDA DIGITAL DE CONFIANZA</div>
+        <h1>RECARGÁ. <span>JUGÁ.</span> DISFRUTÁ.</h1>
+        <p>Recargas directas por ID o usuario para tus juegos favoritos. Pagás en pesos (Personal Pay) o USDT sin comisiones (Binance Pay) y verificamos tu pedido por WhatsApp.</p>
+        <a href="#juegos" class="btn-primary">EXPLORAR JUEGOS →</a>
+      </div>
+    </section>
+
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">⚡</div>
+        <div>
+          <h3>Atención personalizada</h3>
+          <p>Te acompañamos con tu pedido por WhatsApp</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">$</div>
+        <div>
+          <h3>Precios claros</h3>
+          <p>El total se informa antes de pagar</p>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">✓</div>
+        <div>
+          <h3>Seguimiento de pedidos</h3>
+          <p>Confirmación directa con N° de orden</p>
+        </div>
+      </div>
+    </div>
+
+    <section id="juegos">
+      <div class="section-head">
+        <div class="eyebrow">ELEGÍ TU PRÓXIMO DESTINO</div>
+        <h2>UN UNIVERSO DE JUEGOS</h2>
+        <p>Seleccioná tu juego para ver los paquetes disponibles y realizar tu pedido.</p>
+      </div>
+      <div class="games-grid" id="games-grid"></div>
+    </section>
+
+    <section id="como-comprar">
+      <div class="section-head">
+        <div class="eyebrow">SIMPLE Y TRANSPARENTE</div>
+        <h2>¿CÓMO COMPRAR?</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">PASO 01</div>
+          <h3>Elegí tu paquete</h3>
+          <p>Seleccioná el juego, el paquete, ingresá tu ID (o usuario) y aplicá tu código de descuento si tenés uno.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">PASO 02</div>
+          <h3>Transferí el total</h3>
+          <p>Pagá en ARS por Personal Pay o en USD por Binance Pay (solo USDT, sin comisiones).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">PASO 03</div>
+          <h3>Enviá comprobante</h3>
+          <p>Completá tu nombre y teléfono y tocá el botón para abrir nuestro WhatsApp con tu orden lista.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ayuda">
+      <div class="section-head">
+        <div class="eyebrow">TRANSPARENCIA Y CONFIANZA</div>
+        <h2>INFORMACIÓN Y AYUDA</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>Términos y condiciones</span><span>+</span>
+          </button>
+          <div class="faq-content">
+            VORZIA DIGITAL ofrece recargas, productos digitales y servicios online. Compras: elegí el producto y completá correctamente los datos solicitados. Pagos: los pedidos se procesarán una vez verificado el pago. Entregas: pueden demorar desde unos minutos hasta algunas horas, según el producto y su disponibilidad. Datos: revisá la información antes de confirmar el pedido. Los productos pueden estar sujetos a disponibilidad. Ante cualquier inconveniente, comunicate con soporte. Estas condiciones no limitan los derechos reconocidos por la legislación vigente. Contacto: vorziadigital@gmail.com | WhatsApp: +54 9 362 463-2577.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>Política de privacidad</span><span>+</span>
+          </button>
+          <div class="faq-content">
+            Respetamos la privacidad de nuestros clientes. Podemos solicitar nombre, correo electrónico, ID de jugador e información del pedido para gestionar compras, verificar pagos y realizar entregas. Los datos se utilizarán para esas finalidades y podrán compartirse con proveedores tecnológicos o de productos digitales cuando sea necesario para completar un pedido. No vendemos información personal. Podés solicitar información, corrección o eliminación de tus datos cuando corresponda legalmente. Consultas: vorziadigital@gmail.com.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>Reembolsos y cancelaciones</span><span>+</span>
+          </button>
+          <div class="faq-content">
+            Si necesitás cancelar un pedido o solicitar un reembolso, comunicate con nosotros indicando tu número de pedido. Podés solicitar una revisión por pagos duplicados o incorrectos, pedidos no entregados por causas atribuibles a nuestra tienda, productos diferentes a los comprados u otras situaciones contempladas por los derechos del consumidor. Los productos digitales pueden tener condiciones particulares según su procesamiento y entrega, sin eliminar los derechos legales que correspondan. El sitio contará con un acceso independiente al Botón de Arrepentimiento para los casos en que corresponda. Contacto: vorziadigital@gmail.com | WhatsApp: +54 9 362 463-2577.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>Contacto y soporte</span><span>+</span>
+          </button>
+          <div class="faq-content">
+            Correo electrónico: <strong>vorziadigital@gmail.com</strong><br>
+            Soporte por WhatsApp: <a href="https://wa.me/5493624632577" target="_blank" rel="noopener" style="color:var(--orange);font-weight:700;">+54 9 362 463-2577</a><br>
+            ¡Gracias por confiar en VORZIA DIGITAL!
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 VORZIA DIGITAL. Todos los derechos reservados.</div>
+      <div class="footer-links">
+        <a href="#inicio">Volver arriba ↑</a>
+        <button onclick="openAdminLogin()">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp with Soporte pill -->
+  <div class="wa-float">
+    <a href="https://wa.me/5493624632577" target="_blank" rel="noopener" class="wa-label">Soporte</a>
+    <a href="https://wa.me/5493624632577" target="_blank" rel="noopener" class="wa-btn" aria-label="Soporte WhatsApp">💬</a>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-game-title">Juego</h3>
+        <button class="close-btn" onclick="closeModal('checkout-modal')">×</button>
+      </div>
+
+      <div id="roblox-notice" class="notice-box" style="display:none;">
+        <strong>Antes de comprar:</strong><br>
+        • Escribe el nombre de usuario de Roblox sin la @. Ej.: <strong>Builderman</strong>, no @Builderman.<br>
+        • Elige <strong>18+</strong> o <strong>U18</strong>. Desde los 16 verifica tu edad. Antes necesitas permiso parental, hasta los 18 en algunas zonas.<br>
+        • El límite habitual es de 500 Robux al día y 1.000 al mes. Algunas cuentas con 2FA pueden recibir hasta 5.000 en 24 horas y 10.000 en 30 días.<br>
+        • <strong>Tip: ACTIVA LA 2FA (verificación en 2 pasos)</strong> — Acepta la transferencia en Roblox. Si la cuenta ya usó parte de su cupo, la entrega puede ser parcial. Configuración → Seguridad → Verificación en 2 pasos (hazlo antes de comprar, no después).
+      </div>
+
+      <div id="roblox-filters" class="pills" style="display:none;">
+        <button class="pill active" onclick="filterRoblox('all', this)">Todos</button>
+        <button class="pill" onclick="filterRoblox('18+', this)">18+</button>
+        <button class="pill" onclick="filterRoblox('U18', this)">U18</button>
+      </div>
+
+      <div class="packages-grid" id="packages-grid"></div>
+
+      <div id="checkout-fields">
+        <div class="field">
+          <label id="label-player-id">ID de Jugador</label>
+          <input type="text" id="input-player-id" placeholder="Ej.: 123456789">
+        </div>
+        <div class="field" id="field-zone-id" style="display:none;">
+          <label>Zone ID (Mobile Legends)</label>
+          <input type="text" id="input-zone-id" placeholder="Ej.: 1234">
+        </div>
+        <div class="field">
+          <label>¿Tenés un código de descuento?</label>
+          <div class="coupon-row">
+            <input type="text" id="input-coupon" placeholder="Ej.: VORZIA10">
+            <button class="btn-sm" type="button" onclick="applyCoupon()">Aplicar</button>
+          </div>
+          <div id="coupon-msg" style="font-size:11px; margin-top:4px;"></div>
+        </div>
+
+        <div class="pay-box" id="payment-summary"></div>
+
+        <div class="field">
+          <label>Tu nombre completo (tal como sale desde donde se envió el dinero)</label>
+          <input type="text" id="input-buyer-name" placeholder="Ej.: Juan Pérez">
+        </div>
+        <div class="field">
+          <label>Tu número de teléfono / WhatsApp (para avisarte cuando esté entregado)</label>
+          <input type="tel" id="input-buyer-phone" placeholder="Ej.: +54 9 362 ...">
+        </div>
+
+        <button class="btn-wa-pay" type="button" onclick="submitOrder()">
+          Ya pagué — Enviar comprobante por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="admin-login-modal">
+    <div class="modal" style="max-width:360px;">
+      <div class="modal-header">
+        <h3>Panel Admin</h3>
+        <button class="close-btn" onclick="closeModal('admin-login-modal')">×</button>
+      </div>
+      <div class="field">
+        <label>Ingresá el PIN (por defecto: 1234)</label>
+        <input type="password" id="admin-pin-input" placeholder="••••">
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="checkAdminPin()">Ingresar</button>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Administración VORZIA</h3>
+        <button class="close-btn" onclick="closeModal('admin-modal')">×</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('orders', this)">Pedidos</button>
+        <button class="admin-tab" onclick="switchAdminTab('pricing', this)">Precios y USDT</button>
+        <button class="admin-tab" onclick="switchAdminTab('coupons', this)">Cupones</button>
+        <button class="admin-tab" onclick="switchAdminTab('payment', this)">Datos de Pago</button>
+      </div>
+      <div id="admin-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SETTINGS = {
+      usdtBase: 1790,
+      marginSmall: 20,
+      marginLarge: 15,
+      marginXL: 12,
+      roundTo: 10,
+      whatsapp: "5493624632577",
+      arsProvider: "Personal Pay",
+      arsAlias: "VORZIADIGITAL",
+      arsHolder: "Ariadna Magalí Romero",
+      usdProvider: "Binance Pay",
+      usdUid: "836435431",
+      usdHolder: "Ariadna Magalí Romero"
+    };
+
+    const DEFAULT_COUPONS = [
+      { code: "VORZIA10", percent: 10, active: true },
+      { code: "NAVIDAD5", percent: 5, active: true }
+    ];
+
+    const CATALOG = {
+      freefire: {
+        name: "Free Fire",
+        bannerClass: "gb-ff",
+        subtitle: "Diamantes con bono, pases y tarjetas",
+        idLabel: "ID de Jugador (Free Fire LATAM)",
+        idPlaceholder: "Ej.: 123456789",
+        items: [
+          { name: "110 Diamantes (100 + 10% bono)", cost: 0.7120, fixedArs: 1530, stock: true },
+          { name: "341 Diamantes (310 + 10% bono)", cost: 2.1570, fixedArs: 4620, stock: true },
+          { name: "572 Diamantes (520 + 10% bono)", cost: 3.5340, fixedArs: 7580, stock: true },
+          { name: "1.166 Diamantes (1.060 + 10% bono)", cost: 6.7690, fixedArs: 14510, stock: true },
+          { name: "2.398 Diamantes (2.180 + 10% bono)", cost: 13.3840, fixedArs: 27480, stock: true },
+          { name: "6.160 Diamantes (5.600 + 10% bono)", cost: 34.0690, fixedArs: 68130, stock: true },
+          { name: "Pase Booyah Premium", cost: 2.1795, stock: true },
+          { name: "Tarjeta Semanal Básica", cost: 0.3569, fixedArs: 880, stock: true },
+          { name: "Tarjeta Semanal", cost: 1.5147, fixedArs: 3390, stock: true },
+          { name: "Tarjeta Mensual", cost: 7.0688, fixedArs: 14430, stock: true },
+          { name: "Cajas EVO / Tokens EVO", cost: 0.1405, stock: false }
+        ]
+      },
+      roblox: {
+        name: "Roblox",
+        bannerClass: "gb-roblox",
+        subtitle: "Robux por usuario (18+ y U18)",
+        idLabel: "Usuario de Roblox (sin @)",
+        idPlaceholder: "Ej.: Builderman",
+        items: [
+          { name: "100 Robux (18+)", tag: "18+", cost: 0.7886, fixedArs: 1770, stock: true },
+          { name: "100 Robux (U18)", tag: "U18", cost: 0.7886, fixedArs: 1830, stock: true },
+          { name: "200 Robux (18+)", tag: "18+", cost: 1.6334, fixedArs: 3440, stock: true },
+          { name: "200 Robux (U18)", tag: "U18", cost: 1.6334, fixedArs: 3530, stock: true },
+          { name: "300 Robux (18+)", tag: "18+", cost: 2.4220, stock: true },
+          { name: "400 Robux (18+)", tag: "18+", cost: 3.2105, fixedArs: 6790, stock: true },
+          { name: "400 Robux (U18)", tag: "U18", cost: 3.2105, fixedArs: 6930, stock: true },
+          { name: "500 Robux (18+)", tag: "18+", cost: 3.9709, fixedArs: 8380, stock: true },
+          { name: "500 Robux (U18)", tag: "U18", cost: 3.9709, fixedArs: 8510, stock: true },
+          { name: "600 Robux (18+)", tag: "18+", cost: 4.7876, stock: true },
+          { name: "700 Robux (18+)", tag: "18+", cost: 5.5761, stock: true },
+          { name: "800 Robux (18+)", tag: "18+", cost: 6.3646, fixedArs: 13510, stock: true },
+          { name: "800 Robux (U18)", tag: "U18", cost: 6.3646, fixedArs: 13730, stock: true },
+          { name: "900 Robux (18+)", tag: "18+", cost: 7.1532, stock: true },
+          { name: "1.000 Robux (18+)", tag: "18+", cost: 7.8290, fixedArs: 16620, stock: true },
+          { name: "1.000 Robux (U18)", tag: "U18", cost: 7.8290, fixedArs: 16770, stock: true },
+          { name: "1.100 Robux (18+)", tag: "18+", cost: 8.6739, stock: true },
+          { name: "1.200 Robux (18+)", tag: "18+", cost: 9.4624, stock: true },
+          { name: "1.300 Robux (18+)", tag: "18+", cost: 10.2510, stock: true },
+          { name: "1.400 Robux (18+)", tag: "18+", cost: 11.0396, stock: true },
+          { name: "1.500 Robux (18+)", tag: "18+", cost: 11.7437, fixedArs: 24850, stock: true },
+          { name: "1.500 Robux (U18)", tag: "U18", cost: 11.7437, fixedArs: 25150, stock: true },
+          { name: "1.600 Robux (18+)", tag: "18+", cost: 12.6166, stock: true },
+          { name: "1.700 Robux (18+)", tag: "18+", cost: 13.4051, fixedArs: 27310, stock: true },
+          { name: "1.700 Robux (U18)", tag: "U18", cost: 13.4051, fixedArs: 27710, stock: true },
+          { name: "1.800 Robux (18+)", tag: "18+", cost: 14.1937, stock: true },
+          { name: "1.900 Robux (18+)", tag: "18+", cost: 14.9823, stock: true },
+          { name: "2.000 Robux (18+)", tag: "18+", cost: 15.6581, fixedArs: 31860, stock: true },
+          { name: "2.000 Robux (U18)", tag: "U18", cost: 15.6581, fixedArs: 32140, stock: true },
+          { name: "2.500 Robux (18+)", tag: "18+", cost: 19.5727, fixedArs: 39670, stock: true },
+          { name: "2.500 Robux (U18)", tag: "U18", cost: 19.5727, fixedArs: 40170, stock: true },
+          { name: "3.000 Robux (18+)", tag: "18+", cost: 23.4871, stock: true },
+          { name: "3.500 Robux (18+)", tag: "18+", cost: 27.4018, stock: true },
+          { name: "4.000 Robux (18+)", tag: "18+", cost: 31.3162, stock: true },
+          { name: "4.500 Robux (18+)", tag: "18+", cost: 35.2308, fixedArs: 69580, stock: true },
+          { name: "4.500 Robux (U18)", tag: "U18", cost: 35.2308, fixedArs: 70410, stock: true },
+          { name: "5.000 Robux (18+)", tag: "18+", cost: 39.1453, fixedArs: 78240, stock: true },
+          { name: "5.000 Robux (U18)", tag: "U18", cost: 39.1453, fixedArs: 78240, stock: true }
+        ]
+      },
+      mobilelegends: {
+        name: "Mobile Legends",
+        bannerClass: "gb-ml",
+        subtitle: "Diamantes y pases (ID + Zone ID)",
+        idLabel: "User ID (Mobile Legends)",
+        idPlaceholder: "Ej.: 12345678",
+        needsZone: true,
+        items: [
+          { name: "86 Diamantes", cost: 1.2650, fixedArs: 2720, stock: true },
+          { name: "112 Diamantes", cost: 1.5134, stock: true },
+          { name: "172 Diamantes", cost: 2.5392, fixedArs: 5370, stock: true },
+          { name: "257 Diamantes", cost: 3.8127, fixedArs: 7880, stock: true },
+          { name: "275 Diamantes", cost: 3.8856, stock: true },
+          { name: "344 Diamantes", cost: 4.9993, fixedArs: 10570, stock: true },
+          { name: "429 Diamantes", cost: 6.2033, fixedArs: 13170, stock: true },
+          { name: "514 Diamantes", cost: 7.3902, fixedArs: 15800, stock: true },
+          { name: "706 Diamantes", cost: 10.0637, fixedArs: 21100, stock: true },
+          { name: "878 Diamantes", cost: 12.4533, fixedArs: 26330, stock: true },
+          { name: "1.050 Diamantes", cost: 14.9682, stock: true },
+          { name: "1.412 Diamantes", cost: 19.8869, stock: true },
+          { name: "2.195 Diamantes", cost: 30.5245, fixedArs: 61520, stock: true },
+          { name: "3.688 Diamantes", cost: 50.9750, fixedArs: 100240, stock: true },
+          { name: "6.944 Diamantes", cost: 95.6672, stock: true },
+          { name: "9.994 Diamantes", cost: 135.8349, stock: true },
+          { name: "Pase Semanal x2", cost: 3.2928, fixedArs: 6980, stock: true },
+          { name: "Pase Semanal x3", cost: 4.9392, stock: true },
+          { name: "Pase Semanal x4", cost: 6.5856, stock: true },
+          { name: "Pase Semanal x5", cost: 8.2319, stock: true },
+          { name: "Pase de Crepúsculo", cost: 8.3787, fixedArs: 17080, stock: true },
+          { name: "Paquete Élite Semanal", cost: 0.8223, fixedArs: 1740, stock: true },
+          { name: "Paquete Élite Mensual", cost: 4.0636, fixedArs: 8570, stock: true }
+        ]
+      },
+      pubg: {
+        name: "PUBG Mobile",
+        bannerClass: "gb-pubg",
+        subtitle: "UC, WOW Coins y Pases por ID",
+        idLabel: "ID de Jugador (PUBG Mobile)",
+        idPlaceholder: "Ej.: 5123456789",
+        items: [
+          { name: "60 UC", cost: 0.9171, fixedArs: 1930, stock: true },
+          { name: "325 WOW Coins", cost: 4.6157, stock: true },
+          { name: "325 UC", cost: 4.6345, fixedArs: 9790, stock: true },
+          { name: "660 WOW Coins", cost: 9.2213, stock: true },
+          { name: "660 UC", cost: 9.2690, fixedArs: 19590, stock: true },
+          { name: "1.800 UC", cost: 22.8507, fixedArs: 46760, stock: true },
+          { name: "1.800 WOW Coins", cost: 23.0684, stock: true },
+          { name: "3.850 WOW Coins", cost: 46.1368, stock: true },
+          { name: "3.850 UC", cost: 46.2588, fixedArs: 91020, stock: true },
+          { name: "8.100 UC", cost: 90.7497, fixedArs: 179330, stock: true },
+          { name: "8.100 WOW Coins", cost: 92.2837, stock: true },
+          { name: "Elite Pass LV1-50", cost: 5.0702, stock: true },
+          { name: "Elite Pass LV1-100", cost: 10.1404, stock: true },
+          { name: "Elite Pass Plus LV1-100", cost: 25.3308, stock: true },
+          { name: "Weekly Deal Pack 1", cost: 0.8383, fixedArs: 1780, stock: true },
+          { name: "Weekly Deal Pack 2", cost: 2.5250, fixedArs: 5400, stock: true },
+          { name: "Weekly Mythic Emblem Value Pack", cost: 2.5250, stock: true }
+        ]
+      },
+      bloodstrike: {
+        name: "Blood Strike",
+        bannerClass: "gb-bs",
+        subtitle: "BC, Deals, Cofres y Pases por ID",
+        idLabel: "ID de Jugador (Blood Strike)",
+        idPlaceholder: "Ej.: 1234567890",
+        items: [
+          { name: "51 BC", cost: 0.3959, fixedArs: 850, stock: true },
+          { name: "105 BC", cost: 0.7043, fixedArs: 1520, stock: true },
+          { name: "210 BC", cost: 1.4163, stock: true },
+          { name: "320 BC", cost: 2.1390, fixedArs: 4550, stock: true },
+          { name: "540 BC", cost: 3.5633, fixedArs: 7580, stock: true },
+          { name: "1.100 BC", cost: 7.1249, fixedArs: 15160, stock: true },
+          { name: "2.260 BC", cost: 14.2484, fixedArs: 29040, stock: true },
+          { name: "5.800 BC", cost: 35.6047, fixedArs: 71020, stock: true },
+          { name: "0.49 DEAL", cost: 0.4004, stock: true },
+          { name: "0.99 DEAL", cost: 0.7920, stock: true },
+          { name: "1.99 DEAL", cost: 1.6065, stock: true },
+          { name: "2.99 DEAL", cost: 2.4107, stock: true },
+          { name: "3.99 DEAL", cost: 3.2192, stock: true },
+          { name: "4.99 DEAL", cost: 4.0203, stock: true },
+          { name: "Ultra Skin Lucky Chest", cost: 0.3982, stock: true },
+          { name: "Level Up Pass", cost: 1.6065, fixedArs: 3440, stock: true },
+          { name: "Strike Pass Elite", cost: 3.2189, fixedArs: 6560, stock: true },
+          { name: "Strike Pass Premium", cost: 7.0746, fixedArs: 14960, stock: true }
+        ]
+      }
+    };
+
+    let currency = "ARS";
+    let settings = JSON.parse(localStorage.getItem("vd_settings")) || { ...DEFAULT_SETTINGS };
+    let coupons = JSON.parse(localStorage.getItem("vd_coupons")) || [...DEFAULT_COUPONS];
+    let orders = JSON.parse(localStorage.getItem("vd_orders")) || [];
+
+    let currentGameKey = null;
+    let currentRobloxFilter = "all";
+    let selectedItem = null;
+    let appliedCoupon = null;
+
+    function getMargin(cost) {
+      if (cost >= 30) return settings.marginXL / 100;
+      if (cost >= 13) return settings.marginLarge / 100;
+      return settings.marginSmall / 100;
+    }
+
+    function calcArs(item) {
+      if (item.fixedArs && settings.usdtBase === DEFAULT_SETTINGS.usdtBase) return item.fixedArs;
+      const raw = item.cost * settings.usdtBase * (1 + getMargin(item.cost));
+      const r = Number(settings.roundTo) || 10;
+      return Math.ceil(raw / r) * r;
+    }
+
+    function calcUsd(item) {
+      return Math.ceil(item.cost * (1 + getMargin(item.cost)) * 100) / 100;
+    }
+
+    function fmtPrice(item, discountPct = 0) {
+      const mult = 1 - discountPct / 100;
+      if (currency === "ARS") {
+        const val = Math.round((calcArs(item) * mult) / 10) * 10;
+        return `$${val.toLocaleString("es-AR")} ARS`;
+      } else {
+        const val = Math.round(calcUsd(item) * mult * 100) / 100;
+        return `$${val.toFixed(2)} USD`;
+      }
+    }
+
+    function setCurrency(cur) {
+      currency = cur;
+      document.getElementById("cur-ars").classList.toggle("active", cur === "ARS");
+      document.getElementById("cur-usd").classList.toggle("active", cur === "USD");
+      if (currentGameKey) {
+        renderPackages();
+        renderPaymentSummary();
+      }
+    }
+
+    function renderGames() {
+      const grid = document.getElementById("games-grid");
+      grid.innerHTML = Object.entries(CATALOG).map(([key, g]) => `
+        <div class="game-card" onclick="openGame('${key}')">
+          <div class="game-banner ${g.bannerClass}">${g.name}</div>
+          <div class="game-body">
+            <div>
+              <h3>${g.name}</h3>
+              <p>${g.subtitle}</p>
+            </div>
+            <span class="game-cta">Ver catálogo ↗</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openGame(key) {
+      currentGameKey = key;
+      currentRobloxFilter = "all";
+      appliedCoupon = null;
+      document.getElementById("input-coupon").value = "";
+      document.getElementById("coupon-msg").textContent = "";
+
+      const game = CATALOG[key];
+      document.getElementById("modal-game-title").textContent = game.name;
+      document.getElementById("label-player-id").textContent = game.idLabel;
+      document.getElementById("input-player-id").placeholder = game.idPlaceholder;
+      document.getElementById("field-zone-id").style.display = game.needsZone ? "block" : "none";
+      document.getElementById("roblox-notice").style.display = key === "roblox" ? "block" : "none";
+      document.getElementById("roblox-filters").style.display = key === "roblox" ? "flex" : "none";
+
+      selectedItem = game.items.find(i => i.stock) || null;
+      renderPackages();
+      renderPaymentSummary();
+      document.getElementById("checkout-modal").classList.add("open");
+    }
+
+    function filterRoblox(tag, btn) {
+      currentRobloxFilter = tag;
+      document.querySelectorAll("#roblox-filters .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderPackages();
+    }
+
+    function renderPackages() {
+      const game = CATALOG[currentGameKey];
+      const grid = document.getElementById("packages-grid");
+      let items = game.items;
+      if (currentGameKey === "roblox" && currentRobloxFilter !== "all") {
+        items = items.filter(i => i.tag === currentRobloxFilter);
+      }
+      grid.innerHTML = items.map((item, idx) => {
+        const isSelected = selectedItem && selectedItem.name === item.name;
+        const priceText = item.stock ? fmtPrice(item) : "No disponible";
+        return `
+          <div class="pkg-card ${isSelected ? 'selected' : ''} ${!item.stock ? 'disabled' : ''}"
+               onclick="${item.stock ? `selectPkg('${item.name.replace(/'/g, "\\'")}')` : ''}">
+            <div class="pkg-name">${item.name}</div>
+            <div class="pkg-price">${priceText}</div>
+            ${!item.stock ? '<div class="pkg-badge">Sin stock</div>' : ''}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectPkg(name) {
+      const game = CATALOG[currentGameKey];
+      selectedItem = game.items.find(i => i.name === name);
+      renderPackages();
+      renderPaymentSummary();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById("input-coupon").value.trim().toUpperCase();
+      const msg = document.getElementById("coupon-msg");
+      const found = coupons.find(c => c.code === code && c.active);
+      if (found) {
+        appliedCoupon = found;
+        msg.style.color = "#4ade80";
+        msg.textContent = `¡Cupón ${found.code} aplicado! ${found.percent}% OFF.`;
+      } else {
+        appliedCoupon = null;
+        msg.style.color = "#f87171";
+        msg.textContent = "Código inválido o inactivo.";
+      }
+      renderPaymentSummary();
+    }
+
+    function renderPaymentSummary() {
+      const box = document.getElementById("payment-summary");
+      if (!selectedItem) {
+        box.innerHTML = "<div style='font-size:13px;color:var(--muted);'>Seleccioná un paquete disponible.</div>";
+        return;
+      }
+      const disc = appliedCoupon ? appliedCoupon.percent : 0;
+      const totalStr = fmtPrice(selectedItem, disc);
+
+      if (currency === "ARS") {
+        box.innerHTML = `
+          <div class="pay-row"><span>Medio de pago</span><strong>${settings.arsProvider}</strong></div>
+          <div class="pay-row">
+            <span>Alias: <strong>${settings.arsAlias}</strong></span>
+            <button class="copy-btn" type="button" onclick="copyText('${settings.arsAlias}', this)">Copiar</button>
+          </div>
+          <div class="pay-row"><span>Titular</span><strong>${settings.arsHolder}</strong></div>
+          <div class="pay-row"><span>Total a pagar</span><span class="total-line">${totalStr}</span></div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="pay-row"><span>Medio de pago</span><strong>${settings.usdProvider}</strong></div>
+          <div class="pay-row">
+            <span>UID / Pay ID: <strong>${settings.usdUid}</strong></span>
+            <button class="copy-btn" type="button" onclick="copyText('${settings.usdUid}', this)">Copiar</button>
+          </div>
+          <div class="pay-row"><span>Titular</span><strong>${settings.usdHolder}</strong></div>
+          <div class="pay-row"><span>Total a pagar</span><span class="total-line">${totalStr}</span></div>
+          <div style="font-size:11px;color:var(--orange-light);margin-top:6px;">Enviar únicamente en USDT. Sin comisiones.</div>
+        `;
+      }
+    }
+
+    function copyText(txt, btn) {
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "¡Copiado!";
+        setTimeout(() => btn.textContent = old, 1200);
+      });
+    }
+
+    function submitOrder() {
+      if (!selectedItem) return alert("Elegí un paquete disponible.");
+      const playerId = document.getElementById("input-player-id").value.trim();
+      const zoneId = document.getElementById("input-zone-id").value.trim();
+      const buyerName = document.getElementById("input-buyer-name").value.trim();
+      const buyerPhone = document.getElementById("input-buyer-phone").value.trim();
+      const game = CATALOG[currentGameKey];
+
+      if (!playerId) return alert("Ingresá tu ID o nombre de usuario del juego.");
+      if (game.needsZone && !zoneId) return alert("Ingresá tu Zone ID de Mobile Legends.");
+      if (!buyerName) return alert("Ingresá tu nombre completo tal como figura en la cuenta desde donde transferiste.");
+      if (!buyerPhone) return alert("Ingresá tu número de teléfono para avisarte cuando esté entregado.");
+
+      const orderId = "VD-" + Math.floor(1000 + Math.random() * 9000);
+      const disc = appliedCoupon ? appliedCoupon.percent : 0;
+      const total = fmtPrice(selectedItem, disc);
+
+      const newOrder = {
+        id: orderId,
+        date: new Date().toLocaleString("es-AR"),
+        game: game.name,
+        pkg: selectedItem.name,
+        playerId: game.needsZone ? `${playerId} (${zoneId})` : playerId,
+        coupon: appliedCoupon ? `${appliedCoupon.code} (-${appliedCoupon.percent}%)` : "Ninguno",
+        total,
+        method: currency === "ARS" ? settings.arsProvider : settings.usdProvider,
+        buyerName,
+        buyerPhone,
+        status: "Pendiente"
+      };
+
+      orders.unshift(newOrder);
+      localStorage.setItem("vd_orders", JSON.stringify(orders));
+
+      const msg = [
+        `¡Hola VORZIA DIGITAL! Ya realicé el pago de mi pedido:`,
+        `• Orden: #${newOrder.id}`,
+        `• Juego: ${newOrder.game}`,
+        `• Paquete: ${newOrder.pkg}`,
+        `• ID/Usuario: ${newOrder.playerId}`,
+        `• Cupón: ${newOrder.coupon}`,
+        `• Total: ${newOrder.total} (${newOrder.method})`,
+        `• Nombre remitente: ${newOrder.buyerName}`,
+        `• Teléfono: ${newOrder.buyerPhone}`,
+        ``,
+        `Adjunto comprobante de pago 👇`
+      ].join("\n");
+
+      const url = `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.toggle("open");
+      btn.querySelector("span:last-child").textContent = isOpen ? "−" : "+";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // Admin Panel
+    function openAdminLogin() {
+      document.getElementById("admin-pin-input").value = "";
+      document.getElementById("admin-login-modal").classList.add("open");
+    }
+    function checkAdminPin() {
+      if (document.getElementById("admin-pin-input").value === "1234") {
+        closeModal("admin-login-modal");
+        document.getElementById("admin-modal").classList.add("open");
+        switchAdminTab("orders", document.querySelector(".admin-tab"));
+      } else {
+        alert("PIN incorrecto.");
+      }
+    }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const body = document.getElementById("admin-body");
+
+      if (tab === "orders") {
+        if (!orders.length) {
+          body.innerHTML = "<p style='font-size:13px;color:var(--muted);'>Todavía no hay pedidos registrados en este dispositivo.</p>";
+          return;
+        }
+        body.innerHTML = orders.map((o, i) => `
+          <div class="order-item">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <strong>#${o.id} — ${o.game}</strong>
+              <span style="color:var(--orange);font-weight:700;">${o.status}</span>
+            </div>
+            <div>${o.pkg} · ${o.total}</div>
+            <div>ID: ${o.playerId} · Cupón: ${o.coupon}</div>
+            <div>Remitente: ${o.buyerName} · Tel: ${o.buyerPhone}</div>
+            <div style="margin-top:8px;display:flex;gap:6px;">
+              <button class="copy-btn" onclick="setOrderStatus(${i}, 'Pagado')">Pagado</button>
+              <button class="copy-btn" onclick="setOrderStatus(${i}, 'Entregado')">Entregado</button>
+              <button class="copy-btn" onclick="deleteOrder(${i})">Borrar</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      if (tab === "pricing") {
+        body.innerHTML = `
+          <div class="field"><label>USDT Base Semanal (ARS)</label><input type="number" id="set-usdt" value="${settings.usdtBase}"></div>
+          <div class="field"><label>Margen % paquetes chicos (&lt; USD 13)</label><input type="number" id="set-m1" value="${settings.marginSmall}"></div>
+          <div class="field"><label>Margen % paquetes grandes (≥ USD 13)</label><input type="number" id="set-m2" value="${settings.marginLarge}"></div>
+          <div class="field"><label>Margen % extra grandes (≥ USD 30)</label><input type="number" id="set-m3" value="${settings.marginXL}"></div>
+          <button class="btn-primary" style="width:100%;" onclick="savePricing()">Guardar configuración</button>
+        `;
+      }
+
+      if (tab === "coupons") {
+        body.innerHTML = `
+          <div class="coupon-row" style="margin-bottom:12px;">
+            <input type="text" id="new-cp-code" placeholder="CÓDIGO">
+            <input type="number" id="new-cp-pct" placeholder="% OFF" style="max-width:90px;">
+            <button class="btn-sm" onclick="addCoupon()">Crear</button>
+          </div>
+          ${coupons.map((c, i) => `
+            <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>${c.code}</strong> — ${c.percent}% OFF (${c.active ? 'Activo' : 'Pausado'})</div>
+              <div style="display:flex;gap:6px;">
+                <button class="copy-btn" onclick="toggleCoupon(${i})">${c.active ? 'Pausar' : 'Activar'}</button>
+                <button class="copy-btn" onclick="delCoupon(${i})">Borrar</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      }
+
+      if (tab === "payment") {
+        body.innerHTML = `
+          <div class="field"><label>WhatsApp (sin + ni espacios)</label><input type="text" id="set-wa" value="${settings.whatsapp}"></div>
+          <div class="field"><label>Alias Personal Pay (ARS)</label><input type="text" id="set-alias" value="${settings.arsAlias}"></div>
+          <div class="field"><label>Titular</label><input type="text" id="set-holder" value="${settings.arsHolder}"></div>
+          <div class="field"><label>Binance Pay UID (USD)</label><input type="text" id="set-uid" value="${settings.usdUid}"></div>
+          <button class="btn-primary" style="width:100%;" onclick="savePayment()">Guardar datos de cobro</button>
+        `;
+      }
+    }
+
+    function setOrderStatus(i, st) {
+      orders[i].status = st;
+      localStorage.setItem("vd_orders", JSON.stringify(orders));
+      switchAdminTab("orders");
+    }
+    function deleteOrder(i) {
+      orders.splice(i, 1);
+      localStorage.setItem("vd_orders", JSON.stringify(orders));
+      switchAdminTab("orders");
+    }
+    function savePricing() {
+      settings.usdtBase = Number(document.getElementById("set-usdt").value) || 1790;
+      settings.marginSmall = Number(document.getElementById("set-m1").value) || 20;
+      settings.marginLarge = Number(document.getElementById("set-m2").value) || 15;
+      settings.marginXL = Number(document.getElementById("set-m3").value) || 12;
+      localStorage.setItem("vd_settings", JSON.stringify(settings));
+      alert("Precios actualizados.");
+    }
+    function addCoupon() {
+      const code = document.getElementById("new-cp-code").value.trim().toUpperCase();
+      const pct = Number(document.getElementById("new-cp-pct").value);
+      if (!code || !pct) return;
+      coupons.push({ code, percent: pct, active: true });
+      localStorage.setItem("vd_coupons", JSON.stringify(coupons));
+      switchAdminTab("coupons");
+    }
+    function toggleCoupon(i) {
+      coupons[i].active = !coupons[i].active;
+      localStorage.setItem("vd_coupons", JSON.stringify(coupons));
+      switchAdminTab("coupons");
+    }
+    function delCoupon(i) {
+      coupons.splice(i, 1);
+      localStorage.setItem("vd_coupons", JSON.stringify(coupons));
+      switchAdminTab("coupons");
+    }
+    function savePayment() {
+      settings.whatsapp = document.getElementById("set-wa").value.trim();
+      settings.arsAlias = document.getElementById("set-alias").value.trim();
+      settings.arsHolder = document.getElementById("set-holder").value.trim();
+      settings.usdHolder = settings.arsHolder;
+      settings.usdUid = document.getElementById("set-uid").value.trim();
+      localStorage.setItem("vd_settings", JSON.stringify(settings));
+      alert("Datos de cobro actualizados.");
+    }
+
+    // Subtle snow effect
+    let snowAnim = null;
+    function toggleSnow() {
+      document.body.classList.toggle("snow-on");
+      const canvas = document.getElementById("snow-canvas");
+      if (!document.body.classList.contains("snow-on")) {
+        if (snowAnim) cancelAnimationFrame(snowAnim);
+        return;
+      }
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const flakes = Array.from({ length: 45 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.5 + 1,
+        d: Math.random() * 0.8 + 0.3
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "rgba(255,255,255,0.65)";
+        ctx.beginPath();
+        flakes.forEach(f => {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d;
+          if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+        });
+        ctx.fill();
+        snowAnim = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    renderGames();
+  </script>
+</body>
+</html>
