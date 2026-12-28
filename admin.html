@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin | VORZIA DIGITAL</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --card: #171717;
+      --card-elevated: #121212;
+      --border: #262626;
+      --orange: #FF6A00;
+      --orange-light: #FF8A24;
+      --text: #FFFFFF;
+      --muted: #B8B8B8;
+      --green: #22c55e;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      background: rgba(8, 8, 8, 0.94);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+    }
+    .brand span { color: var(--orange); }
+
+    .btn {
+      background: var(--orange);
+      color: #080808;
+      border: none;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--orange-light); }
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--orange); }
+
+    /* Login Card */
+    .login-wrap {
+      max-width: 400px;
+      margin: 60px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .login-wrap h1 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .login-wrap p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .field input:focus { outline: none; border-color: var(--orange); }
+
+    .msg {
+      font-size: 12px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+    .msg.err { color: #f87171; }
+    .msg.ok { color: #4ade80; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 16px 0;
+    }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #080808;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+      .stats { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat-card .lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .stat-card .val { font-size: 20px; font-weight: 900; margin-top: 2px; }
+
+    /* Order Cards */
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 40px;
+    }
+    .order-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #242424;
+    }
+    .order-code {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--orange-light);
+    }
+    .order-date {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-pendiente { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .b-proceso { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .b-entregado { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .b-cancelado { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 600px) {
+      .order-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .order-grid div span { color: var(--muted); }
+
+    .order-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid #242424;
+    }
+    select.status-select {
+      background: var(--card-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      flex: 1;
+      min-width: 170px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">VORZIA <span>DIGITAL</span> · Admin</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn-ghost" id="btn-refresh" style="display:none;" onclick="loadOrders()">Actualizar</button>
+        <button class="btn-ghost" id="btn-logout" style="display:none;" onclick="logout()">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Login View -->
+    <section id="login-view" class="login-wrap">
+      <h1>Acceso administrador</h1>
+      <p>Iniciá sesión con tu cuenta de Supabase para gestionar pedidos y ver comprobantes.</p>
+      <div class="field">
+        <label for="login-email">Correo</label>
+        <input type="email" id="login-email" placeholder="vorziadigital@gmail.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="login-password">Contraseña</label>
+        <input type="password" id="login-password" placeholder="Tu contraseña" autocomplete="current-password">
+      </div>
+      <button class="btn" style="width:100%;" onclick="login()">Ingresar</button>
+      <div id="login-msg" class="msg"></div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboard-view" style="display:none;">
+      <div class="stats" id="stats-bar">
+        <div class="stat-card"><div class="lbl">Total pedidos</div><div class="val" id="stat-total">0</div></div>
+        <div class="stat-card"><div class="lbl">Pendientes</div><div class="val" id="stat-pendiente" style="color:#fcd34d;">0</div></div>
+        <div class="stat-card"><div class="lbl">En proceso</div><div class="val" id="stat-proceso" style="color:#93c5fd;">0</div></div>
+        <div class="stat-card"><div class="lbl">Entregados</div><div class="val" id="stat-entregado" style="color:#86efac;">0</div></div>
+      </div>
+
+      <div class="toolbar">
+        <button class="pill active" onclick="setFilter('Todos', this)">Todos</button>
+        <button class="pill" onclick="setFilter('Pendiente de verificación', this)">Pendientes</button>
+        <button class="pill" onclick="setFilter('En proceso', this)">En proceso</button>
+        <button class="pill" onclick="setFilter('Pedido entregado', this)">Entregados</button>
+        <button class="pill" onclick="setFilter('Cancelado / Error', this)">Cancelados</button>
+      </div>
+
+      <div id="dash-msg" class="msg" style="margin-bottom:10px;"></div>
+      <div class="orders-list" id="orders-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_CONFIG = {
+      url: "https://yoyviqtnnikjarlcsdjz.supabase.co",
+      publishableKey: "sb_publishable_0AAeiE3r6LxotJB-ir_ecw_SXJwyrXf"
+    };
+
+    const STATUS_OPTIONS = [
+      "Pendiente de verificación",
+      "En proceso",
+      "Pedido entregado",
+      "Cancelado / Error"
+    ];
+
+    let accessToken = sessionStorage.getItem("vd_admin_token") || null;
+    let allOrders = [];
+    let currentFilter = "Todos";
+
+    function badgeClass(status) {
+      if (status === "En proceso") return "badge b-proceso";
+      if (status === "Pedido entregado") return "badge b-entregado";
+      if (status === "Cancelado / Error") return "badge b-cancelado";
+      return "badge b-pendiente";
+    }
+
+    function showDashboard() {
+      document.getElementById("login-view").style.display = "none";
+      document.getElementById("dashboard-view").style.display = "block";
+      document.getElementById("btn-refresh").style.display = "inline-block";
+      document.getElementById("btn-logout").style.display = "inline-block";
+      loadOrders();
+    }
+
+    function showLogin(msgText) {
+      accessToken = null;
+      sessionStorage.removeItem("vd_admin_token");
+      document.getElementById("login-view").style.display = "block";
+      document.getElementById("dashboard-view").style.display = "none";
+      document.getElementById("btn-refresh").style.display = "none";
+      document.getElementById("btn-logout").style.display = "none";
+      if (msgText) {
+        const m = document.getElementById("login-msg");
+        m.className = "msg err";
+        m.textContent = msgText;
+      }
+    }
+
+    async function login() {
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+      const msg = document.getElementById("login-msg");
+
+      if (!email || !password) {
+        msg.className = "msg err";
+        msg.textContent = "Completá correo y contraseña.";
+        return;
+      }
+
+      msg.className = "msg";
+      msg.textContent = "Verificando...";
+
+      try {
+        const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/token?grant_type=password`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_CONFIG.publishableKey
+          },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.access_token) {
+          throw new Error(data.error_description || data.msg || "Credenciales inválidas.");
+        }
+        accessToken = data.access_token;
+        sessionStorage.setItem("vd_admin_token", accessToken);
+        msg.textContent = "";
+        showDashboard();
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = err.message || "Error al iniciar sesión.";
+      }
+    }
+
+    function logout() {
+      showLogin();
+    }
+
+    async function loadOrders() {
+      const msg = document.getElementById("dash-msg");
+      msg.className = "msg";
+      msg.textContent = "Cargando pedidos...";
+
+      try {
+        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/orders?select=*&order=created_at.desc`, {
+          headers: {
+            "apikey": SUPABASE_CONFIG.publishableKey,
+            "Authorization": `Bearer ${accessToken}`
+          }
+        });
+
+        if (res.status === 401 || res.status === 403) {
+          showLogin("Tu sesión expiró. Volvé a iniciar sesión.");
+          return;
+        }
+        if (!res.ok) {
+          const t = await res.text();
+          throw new Error(t || `HTTP ${res.status}`);
+        }
+
+        allOrders = await res.json();
+        msg.textContent = "";
+        renderStats();
+        renderOrders();
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = `No se pudieron cargar los pedidos: ${err.message}`;
+      }
+    }
+
+    function renderStats() {
+      document.getElementById("stat-total").textContent = allOrders.length;
+      document.getElementById("stat-pendiente").textContent = allOrders.filter(o => o.status === "Pendiente de verificación").length;
+      document.getElementById("stat-proceso").textContent = allOrders.filter(o => o.status === "En proceso").length;
+      document.getElementById("stat-entregado").textContent = allOrders.filter(o => o.status === "Pedido entregado").length;
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".toolbar .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const list = document.getElementById("orders-list");
+      const filtered = currentFilter === "Todos"
+        ? allOrders
+        : allOrders.filter(o => o.status === currentFilter);
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state">No hay pedidos en esta categoría.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(o => {
+        const dt = o.created_at ? new Date(o.created_at).toLocaleString("es-AR") : "-";
+        const zone = o.zone_id ? ` (${o.zone_id})` : "";
+        const options = STATUS_OPTIONS.map(st =>
+          `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
+        ).join("");
+        const receiptBtn = o.receipt_path
+          ? `<button class="btn-ghost" onclick="openReceipt('${o.receipt_path.replace(/'/g, "\'")}')">Ver comprobante</button>`
+          : `<span style="font-size:12px;color:var(--muted);">Sin archivo</span>`;
+
+        return `
+          <div class="order-card">
+            <div class="order-top">
+              <div>
+                <div class="order-code">${o.order_code}</div>
+                <div class="order-date">${dt}</div>
+              </div>
+              <span class="${badgeClass(o.status)}">${o.status}</span>
+            </div>
+            <div class="order-grid">
+              <div><span>Juego:</span> <strong>${o.game}</strong></div>
+              <div><span>Paquete:</span> <strong>${o.package_name}</strong></div>
+              <div><span>ID / Usuario:</span> <strong>${o.player_id}${zone}</strong></div>
+              <div><span>Monto:</span> <strong>${o.amount_display}</strong> (${o.region})</div>
+              <div><span>Cliente:</span> <strong>${o.buyer_name}</strong></div>
+              <div><span>Teléfono:</span> <strong>${o.buyer_phone}</strong></div>
+              <div><span>Pago:</span> <strong>${o.payment_method}</strong></div>
+              <div><span>Cupón:</span> <strong>${o.coupon_code || "—"}</strong></div>
+            </div>
+            <div class="order-actions">
+              <select class="status-select" id="sel-${o.id}">
+                ${options}
+              </select>
+              <button class="btn" onclick="updateStatus('${o.id}', '${o.order_code}')">Guardar estado</button>
+              ${receiptBtn}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function updateStatus(id, code) {
+      const selectEl = document.getElementById(`sel-${id}`);
+      const newStatus = selectEl.value;
+      const msg = document.getElementById("dash-msg");
+      msg.className = "msg";
+      msg.textContent = `Actualizando ${code}...`;
+
+      try {
+        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/orders?id=eq.${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_CONFIG.publishableKey,
+            "Authorization": `Bearer ${accessToken}`,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({ status: newStatus })
+        });
+        if (!res.ok) {
+          const t = await res.text();
+          throw new Error(t || `HTTP ${res.status}`);
+        }
+        const target = allOrders.find(o => o.id === id);
+        if (target) target.status = newStatus;
+        renderStats();
+        renderOrders();
+        msg.className = "msg ok";
+        msg.textContent = `Orden ${code} actualizada a "${newStatus}".`;
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = `Error al actualizar ${code}: ${err.message}`;
+      }
+    }
+
+    async function openReceipt(path) {
+      const msg = document.getElementById("dash-msg");
+      msg.className = "msg";
+      msg.textContent = "Abriendo comprobante...";
+      try {
+        const res = await fetch(
+          `${SUPABASE_CONFIG.url}/storage/v1/object/sign/receipts/${encodeURIComponent(path)}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_CONFIG.publishableKey,
+              "Authorization": `Bearer ${accessToken}`
+            },
+            body: JSON.stringify({ expiresIn: 300 })
+          }
+        );
+        const data = await res.json();
+        if (!res.ok || !data.signedURL) {
+          throw new Error(data.message || data.error || "No se pudo generar el enlace.");
+        }
+        msg.textContent = "";
+        window.open(`${SUPABASE_CONFIG.url}/storage/v1${data.signedURL}`, "_blank", "noopener");
+      } catch (err) {
+        msg.className = "msg err";
+        msg.textContent = `Error al abrir comprobante: ${err.message}`;
+      }
+    }
+
+    document.getElementById("login-password").addEventListener("keydown", e => {
+      if (e.key === "Enter") login();
+    });
+
+    if (accessToken) {
+      showDashboard();
+    }
+  </script>
+</body>
+</html>
